@@ -14,6 +14,7 @@ func healthView() tview.Primitive {
 
 	return health
 }
+
 func displaySheet(app *tview.Application) *tview.Grid {
 	newPrimitive := func(text string) tview.Primitive {
 		return tview.NewTextView().
