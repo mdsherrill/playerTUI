@@ -1,6 +1,8 @@
 package main
 
 import (
+	"fmt"
+
 	"github.com/rivo/tview"
 )
 
@@ -25,6 +27,12 @@ func main() {
 	sheet := displaySheet(app)
 	if err := app.SetRoot(sheet, true).Run(); err != nil {
 		panic(err)
+	}
+
+	if class, err := FetchClass("bard"); err != nil {
+		panic(err)
+	} else {
+		fmt.Printf("Class: %+v", class)
 	}
 
 	// list := mainMenu(app)
