@@ -12,12 +12,12 @@ import (
 
 var (
 	fetch     string
-	file_name string = "character_sheet.json"
+	file_name string = "character_sheet"
 	file_path string = "../saved/api/" + file_name + ".json"
 )
 
 func getAPIData(query string) (Class, error) {
-	url := "https://www.dnd5eapi.co/api/2014/classes/" + query
+	url := "https://www.dnd5eapi.co/api/2014" + query
 	fmt.Println("Fetching data for query:", url)
 
 	resp, err := http.Get(url)
@@ -42,21 +42,21 @@ func getAPIData(query string) (Class, error) {
 	return Class{}, nil
 }
 
-// func mainMenu(app *tview.Application) *tview.List {
-// 	list := tview.NewList().
-// 		AddItem("Select one of the following...", "", 's', nil).
-// 		AddItem("Create a new character sheet", "new", 'n', func() {
-// 			createNewPlayer(app)
-// 		}).
-// 		AddItem("Load a existing character sheet", "load", 'l', func() {
-// 			displaySheet(app)
-// 		}).
-// 		AddItem("Exit", "exit the application", 'q', func() {
-// 			app.Stop()
-// 		})
+func mainMenu(app *tview.Application) *tview.List {
+	list := tview.NewList().
+		AddItem("Select one of the following...", "", 's', nil).
+		AddItem("Create a new character sheet", "new", 'n', func() {
+			createNewPlayer(app)
+		}).
+		AddItem("Load a existing character sheet", "load", 'l', func() {
+			displaySheet(app)
+		}).
+		AddItem("Exit", "exit the application", 'q', func() {
+			app.Stop()
+		})
 
-// 	return list
-// }
+	return list
+}
 
 func init() {
 	flag.StringVar(&fetch, "query", "", "endpoint of 5s API to fetch")
